@@ -1,0 +1,12 @@
+{
+  "_note": "Where each skill came from. scripts/sync.sh re-pulls these to update the plugin.",
+  "sources": [
+    { "repo": "leonxlnx/taste-skill", "from": "skills/taste-skill", "to": "skills/taste-skill", "license": "MIT" },
+    { "repo": "pbakaus/impeccable", "from": "plugin/skills/impeccable", "to": "skills/impeccable", "license": "Apache-2.0", "also": ["plugin/agents -> agents", "plugin/hooks/hooks.json -> hooks/hooks.json"] },
+    { "repo": "emilkowalski/skills", "from": "skills/*", "to": "skills/", "license": "MIT" },
+    { "repo": "bergside/awesome-design-skills", "from": "skills/*", "to": "skills/design-styles/styles/", "license": "MIT", "note": "Bundled into one design-styles skill; each SKILL.md renamed GUIDE.md" },
+    { "repo": "microsoft/playwright-cli", "from": "skills/playwright-cli", "to": "skills/playwright-cli", "license": "Apache-2.0" },
+    { "repo": "microsoft/playwright", "from": "packages/playwright-core/src/tools/skills/playwright-component-testing", "to": "skills/playwright-component-testing", "license": "Apache-2.0" },
+    { "repo": "img2threejs/img2threejs", "from": "(repo root, minus tests and repo meta)", "to": "skills/img2threejs", "license": "Apache-2.0" }
+  ]
+}

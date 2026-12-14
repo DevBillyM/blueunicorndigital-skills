@@ -1,0 +1,11 @@
+{
+  "name": "blueunicorndigital",
+  "owner": { "name": "Blue Unicorn Digital" },
+  "plugins": [
+    {
+      "name": "blueunicorndigital-skills",
+      "source": "./",
+      "description": "Blue Unicorn Digital's design and frontend toolkit."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "blueunicorndigital-skills",
+  "version": "0.1.0",
+  "description": "Blue Unicorn Digital's design and frontend toolkit: taste and polish, Impeccable design reviews, Emil Kowalski's animation and UI craft skills, 67 named visual styles, Playwright browser testing, and image-to-Three.js 3D.",
+  "author": { "name": "Blue Unicorn Digital" },
+  "homepage": "https://blueunicorndigital.com",
+  "repository": "https://github.com/DevBillyM/blueunicorndigital-skills",
+  "license": "SEE LICENSE IN licenses/",
+  "keywords": ["design", "frontend", "animation", "ui", "playwright", "threejs"]
+}

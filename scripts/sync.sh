@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Re-pull every upstream source into this plugin. Review the diff before committing.
+# Usage: scripts/sync.sh   (run from the repo root; needs git and python3)
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+clone() { git clone -q --depth 1 "https://github.com/$1.git" "$TMP/${1//\//_}"; }
+replace() { rm -rf "$ROOT/$2"; mkdir -p "$(dirname "$ROOT/$2")"; cp -R "$1" "$ROOT/$2"; }
+
+clone leonxlnx/taste-skill
+replace "$TMP/leonxlnx_taste-skill/skills/taste-skill" skills/taste-skill
+cp "$TMP/leonxlnx_taste-skill/LICENSE" "$ROOT/licenses/taste-skill.LICENSE"
+
+clone pbakaus/impeccable
+I="$TMP/pbakaus_impeccable"
+replace "$I/plugin/skills/impeccable" skills/impeccable
+rm -f "$ROOT"/agents/impeccable-*.md; cp "$I"/plugin/agents/*.md "$ROOT/agents/"
+cp "$I/plugin/hooks/hooks.json" "$ROOT/hooks/hooks.json"
+cp "$I/LICENSE" "$ROOT/licenses/impeccable.LICENSE"; cp "$I/NOTICE.md" "$ROOT/licenses/impeccable.NOTICE.md"
+
+clone emilkowalski/skills
+for d in "$TMP"/emilkowalski_skills/skills/*/; do replace "$d" "skills/$(basename "$d")"; done
+mkdir -p "$ROOT/skills/emil-design-eng/cheatsheets"; cp "$TMP"/emilkowalski_skills/*cheatsheet.md "$ROOT/skills/emil-design-eng/cheatsheets/"
+cp "$TMP/emilkowalski_skills/LICENSE" "$ROOT/licenses/emilkowalski-skills.LICENSE"
+
+clone bergside/awesome-design-skills
+rm -rf "$ROOT/skills/design-styles/styles"; mkdir -p "$ROOT/skills/design-styles/styles"
+for d in "$TMP"/bergside_awesome-design-skills/skills/*/; do
+  n="$(basename "$d")"; mkdir -p "$ROOT/skills/design-styles/styles/$n"
+  cp "$d/SKILL.md" "$ROOT/skills/design-styles/styles/$n/GUIDE.md"
+  [ -f "$d/DESIGN.md" ] && cp "$d/DESIGN.md" "$ROOT/skills/design-styles/styles/$n/"
+done
+cp "$TMP/bergside_awesome-design-skills/LICENSE" "$ROOT/licenses/awesome-design-skills.LICENSE"
+echo "design-styles: styles refreshed. If styles were added or removed, update the table in skills/design-styles/SKILL.md."
+
+clone microsoft/playwright-cli
+replace "$TMP/microsoft_playwright-cli/skills/playwright-cli" skills/playwright-cli
+cp "$TMP/microsoft_playwright-cli/LICENSE" "$ROOT/licenses/playwright.LICENSE"
+git clone -q --depth 1 --filter=blob:none --sparse https://github.com/microsoft/playwright.git "$TMP/pw"
+git -C "$TMP/pw" sparse-checkout set packages/playwright-core/src/tools/skills/playwright-component-testing
+replace "$TMP/pw/packages/playwright-core/src/tools/skills/playwright-component-testing" skills/playwright-component-testing
+
+clone img2threejs/img2threejs
+G="$TMP/img2threejs_img2threejs"; rm -rf "$ROOT/skills/img2threejs"; mkdir -p "$ROOT/skills/img2threejs"
+for f in SKILL.md CLAUDE.md README.md forge grimoire runtime docs scripts integrations assets bin skills package.json; do
+  [ -e "$G/$f" ] && cp -R "$G/$f" "$ROOT/skills/img2threejs/"; done
+cp "$G/LICENSE" "$ROOT/licenses/img2threejs.LICENSE"
+
+find "$ROOT" -name node_modules -prune -exec rm -rf {} + ; find "$ROOT" -name .DS_Store -delete
+echo "Done. Review with: git status && git diff --stat. Then bump the version in .claude-plugin/plugin.json."
