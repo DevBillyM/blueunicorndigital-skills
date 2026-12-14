@@ -1,11 +1,38 @@
 {
   "name": "blueunicorndigital",
-  "owner": { "name": "Blue Unicorn Digital" },
+  "owner": {
+    "name": "Blue Unicorn Digital"
+  },
   "plugins": [
     {
       "name": "blueunicorndigital-skills",
       "source": "./",
-      "description": "Blue Unicorn Digital's design and frontend toolkit."
+      "description": "Blue Unicorn Digital's design, motion and video toolkit: taste and polish, Impeccable reviews, Emil Kowalski's animation craft, 67 visual styles, GSAP, Three.js, Lenis, React Bits, 21st.dev components, HyperFrames video, Playwright testing and image-to-Three.js."
+    },
+    {
+      "name": "remotion",
+      "description": "Remotion's official video-in-React skills (pulled live from remotion-dev/skills; not copied into this repo).",
+      "source": {
+        "source": "github",
+        "repo": "remotion-dev/skills"
+      },
+      "strict": false,
+      "skills": [
+        "./skills/remotion-best-practices",
+        "./skills/remotion-create",
+        "./skills/remotion-render",
+        "./skills/remotion-studio",
+        "./skills/remotion-captions",
+        "./skills/remotion-docs",
+        "./skills/remotion-elements",
+        "./skills/remotion-interactivity",
+        "./skills/remotion-maps",
+        "./skills/remotion-markup",
+        "./skills/remotion-multimedia",
+        "./skills/remotion-saas",
+        "./skills/remotion-upgrade",
+        "./skills/remotion-license"
+      ]
     }
   ]
 }

@@ -46,5 +46,34 @@ for f in SKILL.md CLAUDE.md README.md forge grimoire runtime docs scripts integr
   [ -e "$G/$f" ] && cp -R "$G/$f" "$ROOT/skills/img2threejs/"; done
 cp "$G/LICENSE" "$ROOT/licenses/img2threejs.LICENSE"
 
+clone greensock/gsap-skills
+for d in "$TMP"/greensock_gsap-skills/skills/*/; do replace "$d" "skills/$(basename "$d")"; done
+cp "$TMP/greensock_gsap-skills/LICENSE" "$ROOT/licenses/gsap-skills.LICENSE"
+
+clone cloudai-x/threejs-skills
+for d in "$TMP"/cloudai-x_threejs-skills/skills/*/; do replace "$d" "skills/$(basename "$d")"; done
+cp "$TMP/cloudai-x_threejs-skills/LICENSE" "$ROOT/licenses/threejs-skills.LICENSE"
+
+clone darkroomengineering/lenis
+replace "$TMP/darkroomengineering_lenis/skills/lenis" skills/lenis
+cp "$TMP/darkroomengineering_lenis/LICENSE" "$ROOT/licenses/lenis.LICENSE"
+
+clone philotheephilix/reactbits.dev-skill
+replace "$TMP/philotheephilix_reactbits.dev-skill/react-bits" skills/react-bits
+cp "$TMP/philotheephilix_reactbits.dev-skill/LICENSE" "$ROOT/licenses/reactbits-skill.LICENSE"
+
+GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 --filter=blob:none --sparse https://github.com/heygen-com/hyperframes.git "$TMP/hf"
+git -C "$TMP/hf" sparse-checkout set --no-cone '/skills/' '/LICENSE'
+for s in hyperframes hyperframes-cli hyperframes-registry media-use reverse-any-video style-sampling figma slideshow remotion-to-hyperframes; do
+  replace "$TMP/hf/skills/$s" "skills/$s"; done
+cp "$TMP/hf/LICENSE" "$ROOT/licenses/hyperframes.LICENSE"
+
+clone 21st-dev/magic-mcp
+for d in "$TMP"/21st-dev_magic-mcp/skills/*/; do replace "$d" "skills/$(basename "$d")"; done
+cp "$TMP/21st-dev_magic-mcp/mcp.json" "$ROOT/.mcp.json"
+cp "$TMP/21st-dev_magic-mcp/LICENSE" "$ROOT/licenses/21st.LICENSE"
+
+# Remotion is not copied: it is listed as its own plugin in .claude-plugin/marketplace.json
+
 find "$ROOT" -name node_modules -prune -exec rm -rf {} + ; find "$ROOT" -name .DS_Store -delete
 echo "Done. Review with: git status && git diff --stat. Then bump the version in .claude-plugin/plugin.json."

@@ -1,6 +1,6 @@
 # Blue Unicorn Digital – Skills
 
-Blue Unicorn Digital's design and frontend toolkit for Claude, as a single plugin. It brings together the best open-source design skills so every build gets the same taste, polish, motion craft and testing.
+Blue Unicorn Digital's design, motion and video toolkit for Claude. It brings together the best open-source design, animation, 3D and video skills so every build gets the same taste, polish, motion craft and testing.
 
 ## What's inside
 
@@ -16,16 +16,47 @@ Blue Unicorn Digital's design and frontend toolkit for Claude, as a single plugi
 
 Some of these (`ask-emil`, `learn-taste`, `pick-ui-library`, `prototype`, `review-animations`) only run when you call them by name, e.g. `/review-animations`.
 
+### Animation and scroll
+| Skill | What it does |
+|---|---|
+| `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-utils`, `gsap-react`, `gsap-frameworks`, `gsap-performance` | GreenSock's official GSAP skills: tweens, timelines, ScrollTrigger, plugins (Flip, SplitText, Draggable…), React/Vue/Svelte, performance. |
+| `lenis` | Darkroom's official Lenis smooth-scroll skill: setup, GSAP ScrollTrigger sync, React/Next/Vue/Nuxt, nested scroll, reduced motion. |
+
+### Components
+| Skill | What it does |
+|---|---|
+| `react-bits` | Adds React Bits animated components, text effects and backgrounds by fetching their real current source, not guessing it. |
+| `21st-ui-build`, `21st-ui-explore`, `21st-ui-reference`, `21st-ui-review`, `21st-registry`, `21st-design-sync`, `21st-ai`, `21st-cli-use`, `21st-video` | 21st.dev's official skills plus the 21st MCP server: search 10,000+ React/Tailwind components, pull their code, generate UI. |
+
+### 3D
+| Skill | What it does |
+|---|---|
+| `threejs-fundamentals`, `-geometry`, `-materials`, `-lighting`, `-textures`, `-loaders`, `-animation`, `-interaction`, `-shaders`, `-postprocessing`, `-performance`, `-asset-pipeline`, `-react-three-fiber` | Three.js API and patterns for WebGL and WebGPU, including React Three Fiber. |
+| `img2threejs` | Turn reference images into textured GLBs or procedural, animation-ready Three.js models. Needs Python and Blender for the full pipeline. |
+
+### Video
+| Skill | What it does |
+|---|---|
+| `hyperframes` (+ `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`, `figma`, `slideshow`, `remotion-to-hyperframes`) | HeyGen's HyperFrames: write HTML, render video. Launch films, explainers, captions, charts, slideshows, Figma-to-motion. |
+| **Remotion** (separate plugin, see below) | Remotion's official video-in-React skills. |
+
 ### Testing
 | Skill | What it does |
 |---|---|
 | `playwright-cli` | Drive a real browser, test pages, write and run Playwright tests. |
 | `playwright-component-testing` | Playwright component tests. |
 
-### 3D
-| Skill | What it does |
-|---|---|
-| `img2threejs` | Turn reference images into textured GLBs or procedural, animation-ready Three.js models. Needs Python and Blender for the full pipeline. |
+## Remotion is a separate plugin
+
+Remotion's skills repo publishes no licence, so its files aren't copied into this repo. Instead this marketplace lists it as a second plugin, `remotion`, that Claude Code pulls straight from `remotion-dev/skills`, so it always stays up to date. Install it alongside the main plugin (see [INSTALL.md](INSTALL.md)).
+
+Remotion itself is free for individuals and small teams, but larger companies need a paid company licence. Check [remotion.dev/license](https://www.remotion.dev/license) before using it on client work.
+
+## Connections and usage notes
+
+- **21st.dev**: the plugin adds the 21st MCP server. The first time it's used, a 21st.dev sign-in page opens. Approve it to connect. Clients without sign-in support can use a free API key from [21st.dev/mcp](https://21st.dev/mcp) instead.
+- **HyperFrames**: some of its skills offer to send HeyGen a usage note. They ask first, and you can say no. Its Pro plan unlocks hosted AI video, voice and music models, but the open-source renderer works without it.
+- **React Bits**: the components are MIT + Commons Clause. You can use them in client sites, but you can't resell the components themselves.
 
 ## Hooks (automatic behaviour)
 
@@ -42,6 +73,7 @@ Full instructions, requirements, updating and troubleshooting are in **[INSTALL.
 ```
 /plugin marketplace add DevBillyM/blueunicorndigital-skills
 /plugin install blueunicorndigital-skills@blueunicorndigital
+/plugin install remotion@blueunicorndigital      # optional
 ```
 
 **Claude app**: install the `.plugin` file from a release, or zip this repo's contents and upload it as a plugin.
@@ -72,5 +104,12 @@ All bundled skills are open source and keep their original licences, which are i
 | [bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills) | Bergside | MIT |
 | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli), [microsoft/playwright](https://github.com/microsoft/playwright) | Microsoft | Apache-2.0 |
 | [img2threejs/img2threejs](https://github.com/img2threejs/img2threejs) | img2threejs | Apache-2.0 |
+| [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | GreenSock | MIT |
+| [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) | CloudAI-X | MIT |
+| [darkroomengineering/lenis](https://github.com/darkroomengineering/lenis) | Darkroom Engineering | MIT |
+| [philotheephilix/reactbits.dev-skill](https://github.com/philotheephilix/reactbits.dev-skill) | Philotheephilix | MIT |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | HeyGen | Apache-2.0 |
+| [21st-dev/magic-mcp](https://github.com/21st-dev/magic-mcp) | 21st.dev | ISC |
+| [remotion-dev/skills](https://github.com/remotion-dev/skills) | Remotion | linked, not bundled |
 
 Changes from upstream: the 67 bergside styles are bundled into one `design-styles` skill (each original `SKILL.md` is renamed `GUIDE.md`), and Emil's two cheatsheets live in `skills/emil-design-eng/cheatsheets/`. Everything else is copied unchanged.

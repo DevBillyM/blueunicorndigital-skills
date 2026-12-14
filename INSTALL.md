@@ -21,6 +21,12 @@ In Claude Code, run:
 /plugin install blueunicorndigital-skills@blueunicorndigital
 ```
 
+**Optional: Remotion video skills.** These come as a second plugin that's pulled straight from Remotion's own repo:
+
+```
+/plugin install remotion@blueunicorndigital
+```
+
 Then restart Claude Code, or run `/reload-plugins` if your version has it.
 
 **Check it worked:** run `/plugin` and look for `blueunicorndigital-skills` in the installed list, or type `/` and look for skills such as `/impeccable` or `/review-animations`.
@@ -44,7 +50,11 @@ Then restart Claude Code, or run `/reload-plugins` if your version has it.
 
 **Check it worked:** in a new chat, ask "what design skills do you have?" Claude should list skills from this plugin, such as `impeccable`, `design-styles` and `emil-design-eng`.
 
-> The plugin is about 33 MB, mostly Taste's photo and icon library. If an upload limit rejects it, use Claude Code or the manual install instead.
+> **Remotion isn't in the `.plugin` file.** Its skills aren't bundled in this repo (see the README). To use them in the Claude app, run `npx skills add remotion-dev/skills` in your project, or install them in Claude Code as above.
+
+> **21st.dev**: the first time Claude uses the 21st tools, it asks you to sign in to 21st.dev. Approve it to connect.
+
+> The plugin is about 40 MB, mostly Taste's photo and icon library. If an upload limit rejects it, use Claude Code or the manual install instead.
 
 ---
 
@@ -75,6 +85,11 @@ Most skills are plain instructions and need nothing extra. A few run tools:
 | `impeccable` | Nothing to install yourself. It downloads its own small engine the first time it runs and checks it against published checksums. |
 | `playwright-cli` | Node. Uses the Playwright in your project if there is one (`npx playwright --version`); otherwise `npm install -g @playwright/cli@latest`. |
 | `playwright-component-testing` | A project with Playwright installed. |
+| `gsap-*`, `lenis`, `threejs-*` | Nothing for the skills themselves. Your project installs `gsap`, `lenis` or `three` from npm as usual. |
+| `react-bits` | Internet access: it fetches component code from the React Bits registry each time. |
+| `21st-*` | A free 21st.dev account. You sign in on first use, or use an API key from [21st.dev/mcp](https://21st.dev/mcp). |
+| `hyperframes` and its skills | Node.js 22.19+, FFmpeg and Chrome. Run `npx hyperframes doctor` to check. Its cloud render needs neither Chrome nor FFmpeg locally. |
+| Remotion (optional plugin) | Node. A Remotion company licence if your company is above its free-use size. |
 | `img2threejs` | Python 3. The full image-to-GLB pipeline also needs Blender's Python (`bpy`); run `python3 forge/preflight.py` inside the skill folder to check. The "code-only" Three.js route needs no Blender. |
 
 ---
@@ -113,7 +128,7 @@ Reinstall the plugin after changing either.
 
 ## Uninstalling
 
-- **Claude Code:** `/plugin uninstall blueunicorndigital-skills@blueunicorndigital`. Optionally also run `/plugin marketplace remove blueunicorndigital`.
+- **Claude Code:** `/plugin uninstall blueunicorndigital-skills@blueunicorndigital` (and `remotion@blueunicorndigital` if you added it). Optionally also run `/plugin marketplace remove blueunicorndigital`.
 - **Claude app:** remove the plugin from your plugins or customise settings.
 - **Manual install:** delete the copied folders from `~/.claude/skills/` or your project's `.claude/skills/`.
 
@@ -127,4 +142,6 @@ Reinstall the plugin after changing either.
 | Skills don't show up | Restart Claude Code or start a new chat. Skills load at the start of a session. |
 | A skill fires when you don't want it | Mention the skill you *do* want by name, e.g. "use design-styles, brutalism". |
 | Taste says `gate.mjs not found` | You used the manual install without renaming the folder. See the note in section 3. |
+| 21st tools say "not connected" | Sign in when asked, or run `/mcp` in Claude Code and connect `21st`. |
+| `hyperframes` render fails | Run `npx hyperframes doctor`. It usually means FFmpeg or Chrome is missing (`npx hyperframes browser ensure`). |
 | Impeccable shows "Preparing build session" every time | That's its start-up check. It is quick and safe to ignore, or turn it off (see above). |
