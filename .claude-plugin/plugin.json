@@ -1,7 +1,7 @@
 {
   "name": "blueunicorndigital-skills",
-  "version": "0.2.1",
-  "description": "Blue Unicorn Digital's design, motion and video toolkit: taste and polish, Impeccable reviews, Emil Kowalski's animation craft, 67 visual styles, GSAP, Three.js, Lenis, React Bits, 21st.dev components, HyperFrames video, Playwright testing and image-to-Three.js.",
+  "version": "0.2.2",
+  "description": "Blue Unicorn Digital's design, motion and video toolkit: taste and polish, Impeccable reviews, Emil Kowalski's animation craft, 67 visual styles, GSAP, Three.js, Lenis, React Bits, HyperFrames video, Playwright testing and image-to-Three.js.",
   "author": {
     "name": "Blue Unicorn Digital"
   },
@@ -19,7 +19,6 @@
     "lenis",
     "video",
     "hyperframes",
-    "react-bits",
-    "21st"
+    "react-bits"
   ]
 }

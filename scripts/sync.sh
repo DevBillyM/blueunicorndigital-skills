@@ -70,12 +70,6 @@ for s in hyperframes hyperframes-cli hyperframes-registry media-use reverse-any-
   replace "$TMP/hf/skills/$s" "skills/$s"; done
 cp "$TMP/hf/LICENSE" "$ROOT/licenses/hyperframes.LICENSE"
 
-clone 21st-dev/magic-mcp
-for d in "$TMP"/21st-dev_magic-mcp/skills/*/; do replace "$d" "skills/$(basename "$d")"; done
-# Upstream mcp.json lacks "type": "http", which Claude Code needs for URL servers; add it.
-python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); [s.setdefault("type","http") for s in d["mcpServers"].values() if "url" in s]; json.dump(d,open(sys.argv[2],"w"),indent=2); open(sys.argv[2],"a").write("\n")' "$TMP/21st-dev_magic-mcp/mcp.json" "$ROOT/.mcp.json"
-cp "$TMP/21st-dev_magic-mcp/LICENSE" "$ROOT/licenses/21st.LICENSE"
-
 # Remotion is not copied: it is listed as its own plugin in .claude-plugin/marketplace.json
 
 find "$ROOT" -name node_modules -prune -exec rm -rf {} + ; find "$ROOT" -name .DS_Store -delete

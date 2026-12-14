@@ -52,8 +52,6 @@ Then restart Claude Code, or run `/reload-plugins` if your version has it.
 
 > **Remotion isn't in the `.plugin` file.** Its skills aren't bundled in this repo (see the README). To use them in the Claude app, run `npx skills add remotion-dev/skills` in your project, or install them in Claude Code as above.
 
-> **21st.dev**: the first time Claude uses the 21st tools, it asks you to sign in to 21st.dev. Approve it to connect.
-
 > The plugin is about 40 MB, mostly Taste's photo and icon library. If an upload limit rejects it, use Claude Code or the manual install instead.
 
 ---
@@ -84,7 +82,6 @@ Most skills are plain instructions and need nothing extra. A few run tools:
 | `playwright-component-testing` | A project with Playwright installed. |
 | `gsap-*`, `lenis`, `threejs-*` | Nothing for the skills themselves. Your project installs `gsap`, `lenis` or `three` from npm as usual. |
 | `react-bits` | Internet access: it fetches component code from the React Bits registry each time. |
-| `21st-*` | A free 21st.dev account. You sign in on first use, or use an API key from [21st.dev/mcp](https://21st.dev/mcp). |
 | `hyperframes` and its skills | Node.js 22.19+, FFmpeg and Chrome. Run `npx hyperframes doctor` to check. Its cloud render needs neither Chrome nor FFmpeg locally. |
 | Remotion (optional plugin) | Node. A Remotion company licence if your company is above its free-use size. |
 | `img2threejs` | Python 3. The full image-to-GLB pipeline also needs Blender's Python (`bpy`); run `python3 forge/preflight.py` inside the skill folder to check. The "code-only" Three.js route needs no Blender. |
@@ -138,6 +135,5 @@ Reinstall the plugin after changing either.
 | `marketplace add` fails | Check the repo name is exactly `DevBillyM/blueunicorndigital-skills` and that you can clone it. |
 | Skills don't show up | Restart Claude Code or start a new chat. Skills load at the start of a session. |
 | A skill fires when you don't want it | Mention the skill you *do* want by name, e.g. "use design-styles, brutalism". |
-| 21st tools say "not connected" | Sign in when asked, or run `/mcp` in Claude Code and connect `21st`. |
 | `hyperframes` render fails | Run `npx hyperframes doctor`. It usually means FFmpeg or Chrome is missing (`npx hyperframes browser ensure`). |
 | Impeccable shows "Preparing build session" every time | That's its start-up check. It is quick and safe to ignore, or turn it off (see above). |

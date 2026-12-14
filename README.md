@@ -26,7 +26,6 @@ Some of these (`ask-emil`, `learn-taste`, `pick-ui-library`, `prototype`, `revie
 | Skill | What it does |
 |---|---|
 | `react-bits` | Adds React Bits animated components, text effects and backgrounds by fetching their real current source, not guessing it. |
-| `21st-ui-build`, `21st-ui-explore`, `21st-ui-reference`, `21st-ui-review`, `21st-registry`, `21st-design-sync`, `21st-ai`, `21st-cli-use`, `21st-video` | 21st.dev's official skills plus the 21st MCP server: search 10,000+ React/Tailwind components, pull their code, generate UI. |
 
 ### 3D
 | Skill | What it does |
@@ -54,7 +53,6 @@ Remotion itself is free for individuals and small teams, but larger companies ne
 
 ## Connections and usage notes
 
-- **21st.dev**: the plugin adds the 21st MCP server. The first time it's used, a 21st.dev sign-in page opens. Approve it to connect. Clients without sign-in support can use a free API key from [21st.dev/mcp](https://21st.dev/mcp) instead.
 - **HyperFrames**: some of its skills offer to send HeyGen a usage note. They ask first, and you can say no. Its Pro plan unlocks hosted AI video, voice and music models, but the open-source renderer works without it.
 - **React Bits**: the components are MIT + Commons Clause. You can use them in client sites, but you can't resell the components themselves.
 
@@ -109,7 +107,6 @@ All bundled skills are open source and keep their original licences, which are i
 | [darkroomengineering/lenis](https://github.com/darkroomengineering/lenis) | Darkroom Engineering | MIT |
 | [philotheephilix/reactbits.dev-skill](https://github.com/philotheephilix/reactbits.dev-skill) | Philotheephilix | MIT |
 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | HeyGen | Apache-2.0 |
-| [21st-dev/magic-mcp](https://github.com/21st-dev/magic-mcp) | 21st.dev | ISC |
 | [remotion-dev/skills](https://github.com/remotion-dev/skills) | Remotion | linked, not bundled |
 
 Changes from upstream: the 67 bergside styles are bundled into one `design-styles` skill (each original `SKILL.md` is renamed `GUIDE.md`), and Emil's two cheatsheets live in `skills/emil-design-eng/cheatsheets/`. Everything else is copied unchanged.

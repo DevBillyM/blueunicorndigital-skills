@@ -80,12 +80,6 @@
       "license": "Apache-2.0"
     },
     {
-      "repo": "21st-dev/magic-mcp",
-      "from": "skills/* + mcp.json",
-      "to": "skills/ + .mcp.json",
-      "license": "ISC"
-    },
-    {
       "repo": "remotion-dev/skills",
       "from": "(not copied)",
       "to": "separate plugin 'remotion' in .claude-plugin/marketplace.json",
