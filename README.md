@@ -36,6 +36,8 @@ To turn these off, delete `hooks/hooks.json` (Impeccable) or the `hooks:` block 
 
 ## Install
 
+Full instructions, requirements, updating and troubleshooting are in **[INSTALL.md](INSTALL.md)**. Quick start:
+
 **Claude Code**
 ```
 /plugin marketplace add DevBillyM/blueunicorndigital-skills
