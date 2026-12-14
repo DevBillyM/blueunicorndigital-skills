@@ -70,9 +70,6 @@ cp -R blueunicorndigital-skills/skills/* ~/.claude/skills/
 
 To make the skills available in one project only, copy them into that project's `.claude/skills/` folder instead.
 
-> Taste's automatic finish check expects its folder to be named `design-taste-frontend` when installed this way. Rename it when copying:
-> `mv ~/.claude/skills/taste-skill ~/.claude/skills/design-taste-frontend`
-
 ---
 
 ## Requirements
@@ -120,7 +117,7 @@ Bump `version` in `.claude-plugin/plugin.json`, then commit and push.
 Two skills run checks automatically:
 
 - **Impeccable** runs at session start, after file edits and at the end of each turn. To turn it off, delete `hooks/hooks.json`.
-- **Taste** runs its finish gate at the end of a turn, but only in projects with a `.taste-skill` build folder. To turn it off, remove the `hooks:` block at the top of `skills/taste-skill/SKILL.md`.
+- **Taste** runs its finish gate at the end of a turn, but only in projects with a `.taste-skill` build folder. To turn it off, remove the `hooks:` block at the top of `skills/design-taste-frontend/SKILL.md`.
 
 Reinstall the plugin after changing either.
 
@@ -141,7 +138,6 @@ Reinstall the plugin after changing either.
 | `marketplace add` fails | Check the repo name is exactly `DevBillyM/blueunicorndigital-skills` and that you can clone it. |
 | Skills don't show up | Restart Claude Code or start a new chat. Skills load at the start of a session. |
 | A skill fires when you don't want it | Mention the skill you *do* want by name, e.g. "use design-styles, brutalism". |
-| Taste says `gate.mjs not found` | You used the manual install without renaming the folder. See the note in section 3. |
 | 21st tools say "not connected" | Sign in when asked, or run `/mcp` in Claude Code and connect `21st`. |
 | `hyperframes` render fails | Run `npx hyperframes doctor`. It usually means FFmpeg or Chrome is missing (`npx hyperframes browser ensure`). |
 | Impeccable shows "Preparing build session" every time | That's its start-up check. It is quick and safe to ignore, or turn it off (see above). |

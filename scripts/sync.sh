@@ -8,7 +8,9 @@ clone() { git clone -q --depth 1 "https://github.com/$1.git" "$TMP/${1//\//_}"; 
 replace() { rm -rf "$ROOT/$2"; mkdir -p "$(dirname "$ROOT/$2")"; cp -R "$1" "$ROOT/$2"; }
 
 clone leonxlnx/taste-skill
-replace "$TMP/leonxlnx_taste-skill/skills/taste-skill" skills/taste-skill
+# Folder renamed to match the skill's name (design-taste-frontend); point its gate hook at the new folder.
+replace "$TMP/leonxlnx_taste-skill/skills/taste-skill" skills/design-taste-frontend
+sed -i.bak 's#$CLAUDE_PLUGIN_ROOT/skills/taste-skill/scripts/gate.mjs#$CLAUDE_PLUGIN_ROOT/skills/design-taste-frontend/scripts/gate.mjs#' "$ROOT/skills/design-taste-frontend/SKILL.md" && rm -f "$ROOT/skills/design-taste-frontend/SKILL.md.bak"
 cp "$TMP/leonxlnx_taste-skill/LICENSE" "$ROOT/licenses/taste-skill.LICENSE"
 
 clone pbakaus/impeccable
@@ -77,4 +79,7 @@ cp "$TMP/21st-dev_magic-mcp/LICENSE" "$ROOT/licenses/21st.LICENSE"
 # Remotion is not copied: it is listed as its own plugin in .claude-plugin/marketplace.json
 
 find "$ROOT" -name node_modules -prune -exec rm -rf {} + ; find "$ROOT" -name .DS_Store -delete
+rm -f "$ROOT/skills/llms.txt"
+# Make every SKILL.md pass the Claude app's upload checks (no <tags> in descriptions, valid YAML, name = folder).
+python3 "$ROOT/scripts/fix-skills.py" "$ROOT"
 echo "Done. Review with: git status && git diff --stat. Then bump the version in .claude-plugin/plugin.json."

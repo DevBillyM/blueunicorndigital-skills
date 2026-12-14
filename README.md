@@ -63,7 +63,7 @@ Remotion itself is free for individuals and small teams, but larger companies ne
 - **Impeccable** runs a quick check at session start, after file edits and at the end of a turn. It uses a small engine binary that it downloads and verifies against checksums the first time. It does nothing if the engine isn't present.
 - **Taste** runs its finish gate at the end of a turn only when a `.taste-skill` build folder exists in the project.
 
-To turn these off, delete `hooks/hooks.json` (Impeccable) or the `hooks:` block at the top of `skills/taste-skill/SKILL.md` (Taste).
+To turn these off, delete `hooks/hooks.json` (Impeccable) or the `hooks:` block at the top of `skills/design-taste-frontend/SKILL.md` (Taste).
 
 ## Install
 

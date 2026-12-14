@@ -4,7 +4,7 @@
     {
       "repo": "leonxlnx/taste-skill",
       "from": "skills/taste-skill",
-      "to": "skills/taste-skill",
+      "to": "skills/design-taste-frontend",
       "license": "MIT"
     },
     {
